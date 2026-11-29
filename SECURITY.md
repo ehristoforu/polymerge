@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-The latest `0.2.x` release receives security fixes.
+Security fixes are applied to the latest released version.
 
 ## Reporting a vulnerability
 
