@@ -1,11 +1,5 @@
-cff-version: 1.2.0
-message: "If you use PolyMerge in research, cite this repository."
-title: "PolyMerge"
-abstract: "Architecture-agnostic tensor-level merging, upcycling and pruning for LLM, ASR and TTS models."
-type: software
 authors:
+  - family-names: "ehristoforu"
+    alias: "ehristoforu"
+    website: "https://github.com/ehristoforu"
   - name: "PolyMerge contributors"
-repository-code: "https://github.com/ehristoforu/polymerge"
-license: GPL-3.0-or-later
-version: 0.2.1
-date-released: "2026-11-29"
