@@ -1,0 +1,8 @@
+# Experimental: upcycle TTS decoder/DiT FFN blocks into generic MoE blocks.
+base_model: your-org/tts-base
+models: []
+include: [decoder]
+num_experts: 4
+top_k: 1
+gate_mode: uniform_random
+seed: 42

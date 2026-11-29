@@ -1,0 +1,12 @@
+# Experimental: upcycle dense Whisper decoder FFNs into generic MoE blocks.
+# Output needs a MoE-aware modeling class (see docs/SPEECH.md).
+base_model: openai/whisper-small
+models:
+  - your-org/whisper-small-domain-a
+  - your-org/whisper-small-domain-b
+include: [decoder]
+num_experts: 2
+top_k: 1
+gate_mode: uniform_random
+seed: 42
+chunk_size_bytes: 2000000000

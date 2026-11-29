@@ -1,0 +1,16 @@
+# Merge ASR (Whisper-style) checkpoints with component-aware weights.
+merge_method: task_arithmetic
+base_model: openai/whisper-small
+models:
+  - model: your-org/whisper-small-domain-a
+    weight: 0.6
+  - model: your-org/whisper-small-domain-b
+    weight: 0.4
+speech_profile: asr
+# Only these components are merged; everything else (MTP, preprocessor, ...) is copied from base.
+speech_components: [encoder, decoder]
+component_weights:
+  encoder: 0.7
+  decoder: 1.0
+dtype: bfloat16
+ignore_vision: true

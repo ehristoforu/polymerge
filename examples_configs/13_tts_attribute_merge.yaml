@@ -1,0 +1,15 @@
+# TTS attribute interpolation (speaker / emotion / style) by weight averaging.
+merge_method: linear
+base_model: your-org/tts-base
+models:
+  - model: your-org/tts-speaker-a
+    weight: 0.5
+  - model: your-org/tts-speaker-b
+    weight: 0.5
+speech_profile: tts
+# Keep the shared vocoder/codec from the base; merge only the acoustic model.
+speech_components: [text_encoder, decoder]
+component_weights:
+  text_encoder: 1.0
+  decoder: 1.0
+dtype: float32
