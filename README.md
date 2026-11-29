@@ -40,7 +40,7 @@ PolyMerge is a unified engine for combining, transforming, and compressing langu
 
 ## Benchmarks
 
-**Analytical estimates, not measured runs.** [`benchmarks/model_benchmarks.py`](benchmarks/model_benchmarks.py) models three 8B BF16 checkpoints (linear merge, 2 GB chunks, 64.2 GB moved) on **Google Colab Free Tier** hardware (Xeon CPU, Tesla T4 GPU, TPU) and a **NVIDIA GeForce RTX 3060 12GB / 32GB RAM** machine. Throughput comes from effective single-pass stream rates scaled by each tool's I/O structure, read from competitor implementations: MergeKit's 5 GB lazy shard graph, OmniMergeKit's 50M-element fp32 chunks, and mergoo's full `AutoModel` loading (48.2 GB peak, OOM on 32 GB). Model output: PolyMerge peaks at 9.4 GB RAM, MergeKit at 28.0 GB, OmniMergeKit at 14.7 GB.
+**Analytical estimates, not measured runs.** [`benchmarks/model_benchmarks.py`](benchmarks/model_benchmarks.py) models three 8B BF16 checkpoints (linear merge, 2 GB chunks, 64.2 GB moved) on **Google Colab Free Tier** hardware (Xeon CPU, Tesla T4 GPU, TPU) and a **NVIDIA GeForce RTX 3060 12GB / 32GB RAM** machine. TPU applies to PolyMerge only: MergeKit routes to CPU/XPU/CUDA and OmniMergeKit to CPU/CUDA, neither has a supported `torch_xla` backend. Throughput comes from effective single-pass stream rates scaled by each tool's I/O structure, read from competitor implementations: MergeKit's 5 GB lazy shard graph, OmniMergeKit's 50M-element fp32 chunks, and mergoo's full `AutoModel` loading (48.2 GB peak, OOM on 32 GB). Model output: PolyMerge peaks at 9.4 GB RAM, MergeKit at 28.0 GB, OmniMergeKit at 14.7 GB.
 
 <div align="center">
 

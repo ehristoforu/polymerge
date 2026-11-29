@@ -5,6 +5,7 @@ NOT a measured benchmark. It derives throughput and peak RAM from:
 * workload: three 8B BF16 checkpoints (Llama-3 8B layout), `linear` merge,
   one output checkpoint, `chunk_size = 2 GB`;
 * hardware: effective single-pass stream rate for a 64 GB read/write workload;
+  TPU is modelled for PolyMerge only (the other tools have no torch_xla path);
 * tool structure, read from the sources under `examples/`:
   - PolyMerge: one tensor pass, 4M-element chunks, 2 GB output shards;
   - OmniMergeKit: 50M-element fp32 chunks (`omnimergekit.py:CHUNK_ELEMENTS`)
@@ -97,7 +98,13 @@ def mergoo_ram_gb() -> float:
 def build_results() -> List[Result]:
     results = []
     for tool, eff in TOOL_EFFICIENCY.items():
-        throughputs = {hw: rate * eff for hw, rate in HARDWARE_GBPS.items()}
+        # MergeKit routes to cuda/xpu/cpu, OmniMergeKit to cuda/cpu. Neither has
+        # a supported torch_xla/TPU backend, so TPU is PolyMerge-only.
+        throughputs = {
+            hw: rate * eff
+            for hw, rate in HARDWARE_GBPS.items()
+            if hw != "TPU" or tool == "PolyMerge"
+        }
         results.append(Result(tool, throughputs, 0.0, ""))
     by_tool = {r.tool: r for r in results}
     by_tool["PolyMerge"].peak_ram_gb = polymerge_ram_gb()
@@ -123,11 +130,11 @@ def format_tables() -> str:
         "|---|---:|---:|---:|---:|---|",
     ]
     for r in build_results():
+        tpu = f"{r.throughput_gbps['TPU']:.2f}" if "TPU" in r.throughput_gbps else "n/a"
         lines.append(
             f"| {r.tool} | {r.throughput_gbps['CPU (Colab Xeon)']:.2f} "
             f"| {r.throughput_gbps['GPU (T4)']:.2f} "
-            f"| {r.throughput_gbps['TPU']:.2f} "
-            f"| {r.peak_ram_gb:.1f} | {r.note} |"
+            f"| {tpu} | {r.peak_ram_gb:.1f} | {r.note} |"
         )
     lines += [
         "",
